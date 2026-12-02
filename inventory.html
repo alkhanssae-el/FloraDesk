@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>FloraDesk | Inventaire des plantes</title>
+</head>
+
+<body class="bg-[#F5F1E8] text-[#203B2B]">
+    <div class="flex min-h-screen">
+        <nav class="w-64 bg-[#183B2B] text-white p-8 flex flex-col justify-between">
+            <div class="flex flex-col space-y-20">
+                <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
+                <ul class="space-y-8 text-lg">
+                    <li><a href="index.html" class="hover:text-yellow-100">Tableau de bord</a></li>
+                    <li><a href="inventory.html" class="text-[#A8C98C]">Inventaire des plantes</a></li>
+                    <li><a href="plant.html" class="hover:text-yellow-100">Gestion des plantes</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-xs text-gray-300">© 2026 FloraDesk</p>
+            </div>
+        </nav>
+
+        <main class="flex-1 p-10">
+
+            <header class="flex justify-between items-center mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold">Inventaire des plantes</h2>
+                    <p class="text-gray-600 mt-2">Retrouvez toutes les plantes de votre pépinière</p>
+                </div>
+
+                <a href="plant.html" class="bg-[#183B2B] text-white py-3 px-5 hover:bg-[#31563B]">
+                    Ajouter une plante
+                </a>
+            </header>
+
+            <section class="bg-white p-4 mb-8 flex gap-4">
+
+                <input type="text" id="searchPlantInput" placeholder="Rechercher par nom commun ou scientifique" class="border border-gray-300 p-3 flex-1">
+
+                <select id="categoryFilter" class="border border-gray-300 p-3 w-50">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Aromatique">Plantes aromatiques</option>
+                    <option value="Plante d'intérieur">Plantes d'intérieur</option>
+                    <option value="Arbre fruitier">Arbres fruitiers</option>
+                    <option value="Succulente">Plantes succulentes</option>
+                    <option value="Plante ornementale">Plantes ornementales</option>
+                </select>
+
+                <select id="sortSelect" class="border border-gray-300 p-3 w-85">
+                    <option value="">Trier par</option>
+                    <option value="name-asc">Nom: A-Z</option>
+                    <option value="name-desc">Nom: Z-A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="quantity-asc">Quantité: de la plus faible à la plus élevée</option>
+                    <option value="quantity-desc">Quantité: de la plus élevée à la plus faible</option>
+                </select>
+
+            </section>
+
+            <section id="plantsContainer" class="grid grid-cols-4 gap-2"></section>
+
+            <p id="emptyMessage" class="hidden text-center text-gray-500 mt-12">
+                Aucune plante trouvée.
+            </p>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
