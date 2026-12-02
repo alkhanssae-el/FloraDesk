@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title>FloraDesk | Dashboard</title>
+    <title>FloraDesk | Tableau de bord</title>
 </head>
 
 <body class="bg-[#F5F1E8] text-[#203B2B]">
@@ -14,9 +13,9 @@
             <div class="flex flex-col space-y-20">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
                 <ul class="space-y-8 text-lg">
-                    <li><a href="index.html" class="text-[#A8C98C]">Dashboard</a></li>
-                    <li><a href="inventory.html" class="hover:text-yellow-100">Plant Inventory</a></li>
-                    <li><a href="plant.html" class="hover:text-yellow-100">Plant Management</a></li>
+                    <li><a href="index.html" class="text-[#A8C98C]">Tableau de bord</a></li>
+                    <li><a href="inventory.html" class="hover:text-yellow-100">Inventaire des plantes</a></li>
+                    <li><a href="plant.html" class="hover:text-yellow-100">Gestion des plantes</a></li>
                 </ul>
             </div>
             <div>
@@ -26,8 +25,8 @@
 
         <main class="flex-1 p-10">
             <header class="mb-10">
-                <h1 class="text-3xl font-bold">Welcome to FloraDesk!</h1>
-                <p class="mt-2 text-gray-600">Here's an overview of your nursery:</p>
+                <h1 class="text-3xl font-bold">Bienvenue sur FloraDesk !</h1>
+                <p class="mt-2 text-gray-600">Voici un aperçu de votre pépinière :</p>
             </header>
 
             <!-- KPIs -->
@@ -35,17 +34,17 @@
             <section class="grid grid-cols-3 gap-6 mb-12">
 
                 <div class="bg-white p-6 border-l-4 border-[#78965B]">
-                    <p class="text-gray-600">Total References</p>
+                    <p class="text-gray-600">Nombre de références</p>
                     <p id="totalReferences" class="text-3xl font-bold mt-3">0</p>
                 </div>
 
                 <div class="bg-white p-6 border-l-4 border-[#78965B]">
-                    <p class="text-gray-600">Total Units</p>
+                    <p class="text-gray-600">Quantité totale en stock</p>
                     <p id="totalUnits" class="text-3xl font-bold mt-3">0</p>
                 </div>
 
                 <div class="bg-white p-6 border-l-4 border-[#78965B]">
-                    <p class="text-gray-600">Inventory Value</p>
+                    <p class="text-gray-600">Valeur totale du stock</p>
                     <p id="inventoryValue" class="text-3xl font-bold mt-3">0 DH</p>
                 </div>
 
@@ -59,14 +58,14 @@
 
                 <div class="flex justify-between items-center mb-8">
                     <div>
-                        <h2 class="text-2xl font-bold">Farm Weather</h2>
-                        <p class="text-gray-500 mt-1">Check the weather in your city</p>
+                        <h2 class="text-2xl font-bold">Météo de la pépinière</h2>
+                        <p class="text-gray-500 mt-1">Consultez les conditions météo de votre ville</p>
                     </div>
 
                     <div class="flex gap-2">
-                        <input type="text" id="cityInput" placeholder="Enter a city" class="border border-gray-300 p-3">
+                        <input type="text" id="cityInput" placeholder="Entrez une ville" class="border border-gray-300 p-3">
                         <button type="button" id="weatherButton" class="bg-[#183B2B] text-white px-5 hover:bg-[#31563B]">
-                            Search
+                            Rechercher
                         </button>
                     </div>
                 </div>
@@ -76,17 +75,17 @@
                 <div class="grid grid-cols-3 gap-6">
 
                     <div class="bg-[#F5F1E8] p-5">
-                        <p class="text-gray-600">Temperature</p>
+                        <p class="text-gray-600">Température</p>
                         <p id="temperature" class="text-2xl font-bold mt-3">-- °C</p>
                     </div>
 
                     <div class="bg-[#F5F1E8] p-5">
-                        <p class="text-gray-600">Precipitation</p>
+                        <p class="text-gray-600">Précipitations</p>
                         <p id="precipitation" class="text-2xl font-bold mt-3">-- mm</p>
                     </div>
 
                     <div class="bg-[#F5F1E8] p-5">
-                        <p class="text-gray-600">Wind Speed</p>
+                        <p class="text-gray-600">Vitesse du vent</p>
                         <p id="windSpeed" class="text-2xl font-bold mt-3">-- km/h</p>
                     </div>
 
@@ -95,20 +94,20 @@
                 <!-- Lower weather -->
 
                 <div class="mt-8 border-t pt-6">
-                    <h4 class="font-bold mb-2">Watering Advice</h4>
+                    <h4 class="font-bold mb-2">Conseils d'arrosage</h4>
                     <p id="wateringAdvice" class="text-gray-600">
-                        Weather-based advice will appear here.
+                        Les recommandations d'arrosage apparaîtront ici en fonction de la météo.
                     </p>
                 </div>
 
                 <!-- Loading and Error Messages -->
-                 
+
                 <p id="weatherLoading" class="hidden mt-4 text-gray-500">
-                    Loading weather information...
+                    Récupération des données météo...
                 </p>
 
                 <p id="weatherError" class="hidden mt-4 text-red-600">
-                    City not found. Please enter a valid city name.
+                    Ville introuvable. Veuillez vérifier le nom de la ville et réessayer.
                 </p>
 
 
