@@ -1,3 +1,5 @@
+let allPlants = [];
+
 async function loadPlants(){
     const response = await fetch("data/plants.json");
     const data = await response.json();
@@ -6,6 +8,9 @@ async function loadPlants(){
 
 function displayPlants(plants){
     const plantsContainer = document.getElementById("plantsContainer");
+
+    plantsContainer.innerHTML = "";
+
     for (let i = 0 ; i < plants.length ; i++){
         plantsContainer.innerHTML += `
         <div class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
@@ -21,7 +26,18 @@ function displayPlants(plants){
 }
 
 async function start(){
-    const plants = await loadPlants();
-    displayPlants(plants);
+    allPlants = await loadPlants();
+    displayPlants(allPlants);
 }
 start();
+
+const searchButton = document.getElementById("searchButton");
+
+searchButton.addEventListener("click", function(){
+    const searchText = document.getElementById("searchPlantInput").value.toLowerCase();
+
+    const filteredPlants = allPlants.filter(function(plant){
+        return plant.name.toLowerCase().includes(searchText) || plant.scientificName.toLowerCase().includes(searchText);
+    });
+    displayPlants(filteredPlants);
+});
