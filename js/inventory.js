@@ -6,6 +6,9 @@ async function loadPlants(){
     return data.plants;
 }
 
+
+
+
 function displayPlants(plants){
     const plantsContainer = document.getElementById("plantsContainer");
 
@@ -25,19 +28,31 @@ function displayPlants(plants){
     }
 }
 
+
+
 async function start(){
     allPlants = await loadPlants();
     displayPlants(allPlants);
 }
+
 start();
 
+
+
+
 const searchButton = document.getElementById("searchButton");
+const categoryFilter = document.getElementById("categoryFilter");
 
-searchButton.addEventListener("click", function(){
+function filteredPlants(){
     const searchText = document.getElementById("searchPlantInput").value.toLowerCase();
-
+    const selectedCategory = categoryFilter.value;
     const filteredPlants = allPlants.filter(function(plant){
-        return plant.name.toLowerCase().includes(searchText) || plant.scientificName.toLowerCase().includes(searchText);
-    });
+        const matchesName = plant.name.toLowerCase().includes(searchText) || plant.scientificName.toLowerCase().includes(searchText);
+        const matchesCategory = plant.category === selectedCategory || selectedCategory === "";
+        return matchesName && matchesCategory;
+    })
+
     displayPlants(filteredPlants);
-});
+}
+
+searchButton.addEventListener("click", filteredPlants);
