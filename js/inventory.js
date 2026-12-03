@@ -8,10 +8,11 @@ function displayPlants(plants){
     const plantsContainer = document.getElementById("plantsContainer");
     for (let i = 0 ; i < plants.length ; i++){
         plantsContainer.innerHTML += `
-        <div>
-        <h3>${plants[i].name}</h3>
-        <p>${plants[i].scientificName}</p>
-        <p>${plants[i].category}</p>
+        <div class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
+        <img src="${plants[i].image}" alt="${plants[i].name}" class="w-full h-48 object-cover rounded">
+        <h3 class="text-xl font-bold mt-3">${plants[i].name}</h3>
+        <p class="text-gray-500 italic">${plants[i].scientificName}</p>
+        <p class="mt-2">${plants[i].category}</p>
         <p> Quantité: ${plants[i].quantity}</p>
         <p> Prix: ${plants[i].price} DH</p>
         </div>
