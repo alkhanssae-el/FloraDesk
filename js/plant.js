@@ -3,16 +3,16 @@ const plantForm = document.getElementById("plantForm");
 plantForm.addEventListener("submit", function(event){
     event.preventDefault();
 
-    const commonName = document.getElementById("commonName").value;
-    const scientificName = document.getElementById("scientificName").value;
+    const commonName = document.getElementById("commonName").value.trim();
+    const scientificName = document.getElementById("scientificName").value.trim();
     const category = document.getElementById("category").value;
     const exposure = document.getElementById("exposure").value;
     const quantity = document.getElementById("quantity").value;
     const unitPrice = document.getElementById("unitPrice").value;
     const imageUrl = document.getElementById("imageUrl").value;
 
-    const commonNameRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
-    const scientificNameRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    const commonNameRegex = /^(?=.*[a-zA-ZÀ-ÿ])[a-zA-ZÀ-ÿ\s'-]+$/;
+    const scientificNameRegex = /^(?=.*[a-zA-ZÀ-ÿ])[a-zA-ZÀ-ÿ\s'-]+$/;
     const quantityRegex = /^\d+$/;
     const priceRegex = /^\d+(\.\d{1,2})?$/;
     const imageUrlRegex = /^https?:\/\/.+\..+/;
