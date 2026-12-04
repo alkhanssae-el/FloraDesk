@@ -1,5 +1,7 @@
 let allPlants = [];
 
+let selectedPlantId = null;
+
 
 
 function displayPlants(plants){
@@ -22,7 +24,7 @@ function displayPlants(plants){
             stockBadge = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm">Stock critique</span>'
         }
         plantsContainer.innerHTML += `
-        <div class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
+        <div id="${plants[i].id}" class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
         <img src="${plants[i].image}" alt="${plants[i].name}" class="w-full h-48 object-cover rounded">
         <h3 class="text-xl font-bold mt-3">${plants[i].name}</h3>
         <p class="text-gray-500 italic">${plants[i].scientificName}</p>
@@ -30,7 +32,9 @@ function displayPlants(plants){
         <p> Quantité: ${plants[i].quantity}</p>
         ${stockBadge}
         <p> Prix: ${plants[i].price} DH</p>
-        <button id="${plants[i].id}" class="bg-red-600 hover:bg-red-500 font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Supprimer</button>
+        <div class="flex gap-2 mt-3">
+        <button id="${plants[i].id}" class="deleteButton bg-red-600 hover:bg-red-500 font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Supprimer</button>
+        <button id="${plants[i].id}" class="editButton bg-[#183B2B] hover:bg-[#254D3A] font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Modifier</button>
         </div>
         `
     }
@@ -150,17 +154,74 @@ searchButton.addEventListener("click", filteredPlants);
 const plantsContainer = document.getElementById("plantsContainer");
 
 plantsContainer.addEventListener("click", function(event){
-    if (event.target.tagName === "BUTTON"){
+    if (event.target.classList.contains("deleteButton")){
         const plantId = event.target.id;
         const plantIndex = allPlants.findIndex(function(plant){
             return plant.id === plantId;
         });
 
-        if (confirm("Voulez-vous vraiment supprimer cette splante?")){
+        if (confirm("Voulez-vous vraiment supprimer cette plante?")){
             allPlants.splice(plantIndex, 1);
             savePlants(allPlants);
             filteredPlants();
             alert("La plante a été supprimée avec succès!")
         }
+    } else if (event.target.classList.contains("editButton")){
+        const plantCard = event.target.closest("div[id]");
+        selectedPlantId = plantCard.id;
+        document.getElementById("editModal").classList.remove("hidden");
+        const selectedPlant = allPlants.find(function(plant){
+            return plant.id === selectedPlantId;
+        });
+
+        document.getElementById("editCommonName").value = selectedPlant.name;
+        document.getElementById("editScientificName").value = selectedPlant.scientificName;
+        document.getElementById("editCategory").value = selectedPlant.category;
+        document.getElementById("editExposure").value = selectedPlant.exposition;
+        document.getElementById("editQuantity").value = selectedPlant.quantity;
+        document.getElementById("editPrice").value = selectedPlant.price;
+        document.getElementById("editImage").value = selectedPlant.image;
     }
+});
+
+
+const cancelEdit = document.getElementById("cancelEdit");
+
+cancelEdit.addEventListener("click", function(){
+    document.getElementById("editModal").classList.add("hidden");
+});
+
+
+const editPlantForm = document.getElementById("editPlantForm");
+
+editPlantForm.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const commonName = document.getElementById("editCommonName").value.trim();
+    const scientificName = document.getElementById("editScientificName").value.trim();
+    const category = document.getElementById("editCategory").value;
+    const exposure = document.getElementById("editExposure").value;
+    const quantity = document.getElementById("editQuantity").value;
+    const price = document.getElementById("editPrice").value;
+    const image = document.getElementById("editImage").value;
+
+    const plantIndex = allPlants.findIndex(function(plant){
+        return plant.id === selectedPlantId;
+    });
+
+    allPlants[plantIndex].name = commonName;
+    allPlants[plantIndex].scientificName = scientificName;
+    allPlants[plantIndex].category = category;
+    allPlants[plantIndex].exposition = exposure;
+    allPlants[plantIndex].quantity = Number(quantity);
+    allPlants[plantIndex].price = Number(price);
+    allPlants[plantIndex].image = image;
+    
+    savePlants(allPlants);
+
+    filteredPlants();
+
+    document.getElementById("editModal").classList.add("hidden");
+
+    alert("La plante a été modifiée avec succès!");
 });
