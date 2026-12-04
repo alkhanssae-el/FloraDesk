@@ -25,7 +25,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("commonNameError").textContent = "";
-    }
+    };
 
     
 
@@ -34,7 +34,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("scientificNameError").textContent = "";
-    }
+    };
 
 
     if (category === ""){
@@ -42,7 +42,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("categoryError").textContent = "";
-    }
+    };
 
 
     if (exposure === ""){
@@ -50,7 +50,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("exposureError").textContent = "";
-    } 
+    };
 
 
 
@@ -59,7 +59,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("quantityError").textContent = "";
-    }
+    };
 
 
     if (!priceRegex.test(unitPrice)){
@@ -67,7 +67,7 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("unitPriceError").textContent = "";
-    }
+    };
 
 
 
@@ -76,12 +76,24 @@ plantForm.addEventListener("submit", function(event){
         isValid = false;
     } else {
         document.getElementById("imageUrlError").textContent = "";
-    }
+    };
 
 
 
     if (isValid === false){
         return;
-    }
- 
+    };
+
+
+
+    const newPlant = {
+        id: Date.now().toString(),
+        name: commonName,
+        scientificName: scientificName,
+        category: category,
+        exposition: exposure,
+        quantity: Number(quantity),
+        price: Number(unitPrice),
+        image: imageUrl
+    };
 });
