@@ -8,11 +8,11 @@
 </head>
 
 <body class="bg-[#F5F1E8] text-[#203B2B]">
-    <div class="flex min-h-screen">
-        <nav class="w-64 bg-[#183B2B] text-white p-8 flex flex-col justify-between">
-            <div class="flex flex-col space-y-20">
+    <div class="flex flex-col w-full min-h-screen sm:flex-col md:flex-col lg:flex-row  xl:flex-row">
+        <nav class=" w-full h-full bg-[#183B2B] text-white p-8 flex flex-row justify-between sm:flex-row md:flex-col lg:flex-col xl:flex-col  lg:w-70 lg:h-160 xl:w-70 xl:h-182  md:w-70 xl:w-70 xl:h-160  md:fixed xl:fixed lg:fixed" >
+            <div class="w-full flex flex-col space-y-20 sm:flex-col">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
-                <ul class="space-y-8 text-lg">
+                <ul class=" flex flex-col space-y-8 text-lg md:text-lg lg:text-lg xl:text-lg">
                     <li><a href="index.html" class="hover:text-yellow-100">Tableau de bord</a></li>
                     <li><a href="inventory.html" class="text-[#A8C98C]">Inventaire des plantes</a></li>
                     <li><a href="plant.html" class="hover:text-yellow-100">Nouvelle plante</a></li>
@@ -22,27 +22,24 @@
                 <p class="text-xs text-gray-300">© 2026 FloraDesk</p>
             </div>
         </nav>
+        <main class="flex-1 p-10 h-full sm:w-full md:w-full lg:w-full xl:w-full xl:ms-70 lg:ms-70 md:ms-70 sm:ml-0">
 
-        <main class="flex-1 p-10">
-
-            <header class="flex justify-between items-center mb-10">
+            <header class="flex flex-col gap-5 justify-between items-center mb-10 sm:flex-col sm:items-start sm:gap-4 md:flex-col md:items-start md:gap-4 lg:flex-row lg:items-center lg:gap-0 xl:flex-row xl:items-center xl:gap-0">
                 <div>
                     <h2 class="text-3xl font-bold">Inventaire des plantes</h2>
                     <p class="text-gray-600 mt-2">Retrouvez toutes les plantes de votre pépinière</p>
                 </div>
 
-                <a href="plant.html" class="bg-[#183B2B] text-white py-3 px-5 hover:bg-[#31563B]">
+                <a href="plant.html" class="bg-[#183B2B] rounded-lg text-white py-3 px-5 hover:bg-[#31563B]">
                     Ajouter une plante
                 </a>
             </header>
 
-            <section class="bg-white p-4 mb-8 flex gap-4">
+            <section class="bg-white p-4 mb-8 flex flex-col h-full gap-4 lg:flex-row sm:flex-col md:flex-col xl:flex-row sm:gap-4 md:gap-4 lg:gap-4">
 
                 <input type="text" id="searchPlantInput" placeholder="Rechercher par nom commun ou scientifique" class="border border-gray-300 p-3 flex-1">
 
-                <button id="searchButton" class="bg-[#183B2B] text-white px-5 hover:bg-[#31563B] hover:cursor-pointer">Rechercher</button>
-
-                <select id="categoryFilter" class="border border-gray-300 p-3 w-50 hover:cursor-pointer">
+                <select id="categoryFilter" class="border border-gray-300 p-3 w-full hover:cursor-pointer">
                     <option value="">Toutes les catégories</option>
                     <option value="Aromatique">Plantes aromatiques</option>
                     <option value="Plante d'intérieur">Plantes d'intérieur</option>
@@ -51,7 +48,7 @@
                     <option value="Plante ornementale">Plantes ornementales</option>
                 </select>
 
-                <select id="sortSelect" class="border border-gray-300 p-3 w-85 hover:cursor-pointer">
+                <select id="sortSelect" class="border border-gray-300 p-3 w-full hover:cursor-pointer">
                     <option value="">Trier par</option>
                     <option value="name-asc">Nom: A-Z</option>
                     <option value="name-desc">Nom: Z-A</option>
@@ -61,9 +58,11 @@
                     <option value="quantity-desc">Quantité: de la plus élevée à la plus faible</option>
                 </select>
 
+                <button id="searchButton" class=" h-9 rounded-lg bg-[#183B2B] text-white px-5 hover:bg-[#31563B] hover:cursor-pointer">Rechercher</button>
+
             </section>
 
-            <section id="plantsContainer" class="grid grid-cols-4 gap-4"></section>
+            <section id="plantsContainer" class="grid grid-cols-1  gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4"></section>
 
             <div id="editModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
                 <div class="bg-white p-8 rounded-lg w-full max-w-lg">
