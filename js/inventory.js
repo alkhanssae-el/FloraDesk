@@ -24,6 +24,10 @@ function displayPlants(plants){
 
 
     for (let i = 0 ; i < plants.length ; i++){
+        let stockBadge = "";
+        if (plants[i].quantity <= 5){
+            stockBadge = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm">Stock critique</span>'
+        }
         plantsContainer.innerHTML += `
         <div class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
         <img src="${plants[i].image}" alt="${plants[i].name}" class="w-full h-48 object-cover rounded">
@@ -31,6 +35,7 @@ function displayPlants(plants){
         <p class="text-gray-500 italic">${plants[i].scientificName}</p>
         <p class="mt-2">${plants[i].category}</p>
         <p> Quantité: ${plants[i].quantity}</p>
+        ${stockBadge}
         <p> Prix: ${plants[i].price} DH</p>
         </div>
         `
