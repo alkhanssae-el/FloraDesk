@@ -63,12 +63,7 @@ function filteredPlants(){
         return matchesName && matchesCategory;
     })
 
-    if (sortValue === "name-asc"){
-        filteredPlants.sort(function(a, b){
-            if (a.name > b.name) return 1;
-            return -1;
-        });
-    }
+
 
     if (sortValue === "name-asc"){
         for (let i = 0 ; i < filteredPlants.length ; i++){
@@ -94,6 +89,7 @@ function filteredPlants(){
             }
         }
     }
+
 
     displayPlants(filteredPlants);
 }
