@@ -51,15 +51,49 @@ start();
 
 const searchButton = document.getElementById("searchButton");
 const categoryFilter = document.getElementById("categoryFilter");
+const sortSelect = document. getElementById("sortSelect");
 
 function filteredPlants(){
     const searchText = document.getElementById("searchPlantInput").value.toLowerCase();
     const selectedCategory = categoryFilter.value;
+    const sortValue = sortSelect.value;
     const filteredPlants = allPlants.filter(function(plant){
         const matchesName = plant.name.toLowerCase().includes(searchText) || plant.scientificName.toLowerCase().includes(searchText);
         const matchesCategory = plant.category === selectedCategory || selectedCategory === "";
         return matchesName && matchesCategory;
     })
+
+    if (sortValue === "name-asc"){
+        filteredPlants.sort(function(a, b){
+            if (a.name > b.name) return 1;
+            return -1;
+        });
+    }
+
+    if (sortValue === "name-asc"){
+        for (let i = 0 ; i < filteredPlants.length ; i++){
+            for (let j = i + 1 ; j < filteredPlants.length ; j++){
+                if (filteredPlants[i].name > filteredPlants[j].name){
+                    let temp = filteredPlants[i];
+                    filteredPlants[i] = filteredPlants[j];
+                    filteredPlants[j] = temp;
+                }
+            }
+        }
+    }
+
+
+    if (sortValue === "name-desc"){
+        for (let i = 0 ; i < filteredPlants.length ; i++){
+            for (let j = i + 1 ; j < filteredPlants.length ; j++){
+                if (filteredPlants[i].name < filteredPlants[j].name){
+                    let temp = filteredPlants[i];
+                    filteredPlants[i] = filteredPlants[j];
+                    filteredPlants[j] = temp;
+                }
+            }
+        }
+    }
 
     displayPlants(filteredPlants);
 }
