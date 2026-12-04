@@ -118,6 +118,31 @@ function filteredPlants(){
 
 
 
+    if (sortValue === "quantity-asc"){
+        for (let i = 0; i < filteredPlants.length; i++){
+            for (let j = i + 1; j < filteredPlants.length; j++){
+                if (filteredPlants[i].quantity > filteredPlants[j].quantity){
+                    let temp = filteredPlants[i];
+                    filteredPlants[i] = filteredPlants[j];
+                    filteredPlants[j] = temp;
+                }
+            }
+        }
+    }
+
+
+    if (sortValue === "quantity-desc"){
+        for (let i = 0; i < filteredPlants.length; i++){
+            for (let j = i + 1; j < filteredPlants.length; j++){
+                if (filteredPlants[i].quantity < filteredPlants[j].quantity){
+                    let temp = filteredPlants[i];
+                    filteredPlants[i] = filteredPlants[j];
+                    filteredPlants[j] = temp;
+                }
+            }
+        }
+    }
+
     displayPlants(filteredPlants);
 }
 
