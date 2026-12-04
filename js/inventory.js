@@ -30,6 +30,7 @@ function displayPlants(plants){
         <p> Quantité: ${plants[i].quantity}</p>
         ${stockBadge}
         <p> Prix: ${plants[i].price} DH</p>
+        <button id="${plants[i].id}" class="bg-red-600 hover:bg-red-500 font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Supprimer</button>
         </div>
         `
     }
@@ -145,3 +146,21 @@ function filteredPlants(){
 }
 
 searchButton.addEventListener("click", filteredPlants);
+
+const plantsContainer = document.getElementById("plantsContainer");
+
+plantsContainer.addEventListener("click", function(event){
+    if (event.target.tagName === "BUTTON"){
+        const plantId = event.target.id;
+        const plantIndex = allPlants.findIndex(function(plant){
+            return plant.id === plantId;
+        });
+
+        if (confirm("Voulez-vous vraiment supprimer cette splante?")){
+            allPlants.splice(plantIndex, 1);
+            savePlants(allPlants);
+            filteredPlants();
+            alert("La plante a été supprimée avec succès!")
+        }
+    }
+});
