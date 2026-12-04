@@ -106,4 +106,8 @@ plantForm.addEventListener("submit", async function(event){
     allPlants.push(newPlant);
 
     savePlants(allPlants);
+
+    alert("La plante a été ajoutée avec succès!");
+
+    plantForm.reset();
 });

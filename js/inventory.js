@@ -1,12 +1,5 @@
 let allPlants = [];
 
-async function loadPlants(){
-    const response = await fetch("data/plants.json");
-    const data = await response.json();
-    return data.plants;
-}
-
-
 
 
 function displayPlants(plants){

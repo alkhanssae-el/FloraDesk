@@ -5,6 +5,7 @@ async function loadPlants(){
     } else {
         const response = await fetch("data/plants.json");
         const data = await response.json();
+        savePlants(data.plants);
         return data.plants;
     }
 }
