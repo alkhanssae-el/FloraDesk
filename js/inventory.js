@@ -14,6 +14,15 @@ function displayPlants(plants){
 
     plantsContainer.innerHTML = "";
 
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    if (plants.length === 0){
+        emptyMessage.classList.remove("hidden");
+    } else {
+        emptyMessage.classList.add("hidden")
+    }
+
+
     for (let i = 0 ; i < plants.length ; i++){
         plantsContainer.innerHTML += `
         <div class="bg-white rounded-lg shadow-lg border p-4 hover:scale-105 transition duration-250 hover:cursor-pointer">
