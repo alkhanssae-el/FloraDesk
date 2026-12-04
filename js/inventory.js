@@ -36,6 +36,7 @@ function displayPlants(plants){
         <button id="${plants[i].id}" class="deleteButton bg-red-600 hover:bg-red-500 font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Supprimer</button>
         <button id="${plants[i].id}" class="editButton bg-[#183B2B] hover:bg-[#254D3A] font-semibold text-white px-3 py-2 rounded mt-3 cursor-pointer">Modifier</button>
         </div>
+        </div>
         `
     }
 }
@@ -203,7 +204,93 @@ editPlantForm.addEventListener("submit", function(event){
     const exposure = document.getElementById("editExposure").value;
     const quantity = document.getElementById("editQuantity").value;
     const price = document.getElementById("editPrice").value;
-    const image = document.getElementById("editImage").value;
+    const image = document.getElementById("editImage").value.trim();
+
+    const commonNameRegex = /^(?=.*[a-zA-ZÀ-ÿ])[a-zA-ZÀ-ÿ\s'-]+$/;
+    const scientificNameRegex = /^(?=.*[a-zA-ZÀ-ÿ])[a-zA-ZÀ-ÿ\s'-]+$/;
+    const quantityRegex = /^\d+$/;
+    const priceRegex = /^\d+(\.\d{1,2})?$/;
+    const imageUrlRegex = /^https?:\/\/.+\..+/;
+
+    let isValid = true;
+
+
+
+    const commonNameError = document.getElementById("editCommonNameError");
+    commonNameError.textContent = "";
+    
+    if (!commonNameRegex.test(commonName)){
+        commonNameError.textContent = "Veuillez entrer un nom commun valide.";
+        commonNameError.classList.remove("hidden");
+        isValid = false;
+    } else {
+        commonNameError.classList.add("hidden");
+    }
+
+
+
+
+    const scientificNameError = document.getElementById("editScientificNameError");
+    scientificNameError.textContent = "";
+    
+    if (!scientificNameRegex.test(scientificName)){
+        scientificNameError.textContent = "Veuillez entrer un nom scientifique valide.";
+        scientificNameError.classList.remove("hidden");
+        isValid = false;
+    } else {
+        scientificNameError.classList.add("hidden");
+    }
+
+
+
+
+    const quantityError = document.getElementById("editQuantityError");
+    quantityError.textContent = "";
+
+    if (!quantityRegex.test(quantity)){
+        quantityError.textContent = "Veuillez entrer une quantité valide.";
+        quantityError.classList.remove("hidden");
+        isValid = false;
+    } else {
+        quantityError.classList.add("hidden");
+    }
+
+
+
+
+
+    const priceError = document.getElementById("editPriceError");
+    priceError.textContent = "";
+    
+    if (!priceRegex.test(price)){
+        priceError.textContent = "Veuillez entrer un prix valide.";
+        priceError.classList.remove("hidden");
+        isValid = false;
+    } else {
+        priceError.classList.add("hidden");
+    }
+    
+    
+    
+
+    
+    const imageError = document.getElementById("editImageError");
+    imageError.textContent = "";
+    
+    if (image !== "" && !imageUrlRegex.test(image)){
+        imageError.textContent = "Veuillez entrer une URL d'image valide.";
+        imageError.classList.remove("hidden");
+        isValid = false;
+    } else {
+        imageError.classList.add("hidden");
+    }
+
+
+    if (isValid === false){
+        return;
+    }
+
+
 
     const plantIndex = allPlants.findIndex(function(plant){
         return plant.id === selectedPlantId;
@@ -224,4 +311,5 @@ editPlantForm.addEventListener("submit", function(event){
     document.getElementById("editModal").classList.add("hidden");
 
     alert("La plante a été modifiée avec succès!");
+
 });

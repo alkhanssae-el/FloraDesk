@@ -72,10 +72,12 @@
                         <div>
                             <label for="editCommonName">Nom commun</label>
                             <input type="text" id="editCommonName" class="border p-2 w-full">
+                            <p id="editCommonNameError" class="text-red-600 text-sm hidden"></p>
                         </div>
                         <div>
                             <label for="editScientificName">Nom scientifique</label>
                             <input type="text" id="editScientificName" class="border p-2 w-full">
+                            <p id="editScientificNameError" class="text-red-600 text-sm hidden"></p>
                         </div>
                         <div>
                             <label for="editCategory">Catégorie</label>
@@ -99,14 +101,17 @@
                         <div>
                             <label for="editQuantity">Quantité</label>
                             <input type="number" id="editQuantity" class="border p-2 w-full">
+                            <p id="editQuantityError" class="text-red-600 text-sm hidden"></p>
                         </div>
                         <div>
                             <label for="editPrice">Prix unitaire (DH)</label>
                             <input type="number" id="editPrice" step="0.01" class="border p-2 w-full">
+                            <p id="editPriceError" class="text-red-600 text-sm hidden"></p>
                         </div>
                         <div>
                             <label for="editImage">URL de l'image</label>
                             <input type="text" id="editImage" class="border p-2 w-full">
+                            <p id="editImageError" class="text-red-600 text-sm hidden"></p>
                         </div>
                         <div class="flex justify-end gap-3">
                             <button type="button" id="cancelEdit" class="border px-4 py-2 cursor-pointer">Annuler</button>
