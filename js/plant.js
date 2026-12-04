@@ -1,6 +1,9 @@
+let allPlants = [];
+
+
 const plantForm = document.getElementById("plantForm");
 
-plantForm.addEventListener("submit", function(event){
+plantForm.addEventListener("submit", async function(event){
     event.preventDefault();
 
     const commonName = document.getElementById("commonName").value.trim();
@@ -96,4 +99,11 @@ plantForm.addEventListener("submit", function(event){
         price: Number(unitPrice),
         image: imageUrl
     };
+
+
+    allPlants = await loadPlants();
+
+    allPlants.push(newPlant);
+
+    savePlants(allPlants);
 });
