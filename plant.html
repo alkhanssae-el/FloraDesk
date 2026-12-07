@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title>FloraDesk | Gestion des plantes</title>
+    <title>FloraDesk | Nouvelle plante</title>
 </head>
 
-<body class="bg-[#F5F1E8] text-[#203B2B]">
-     <div class="flex flex-col min-h-screen sm:flex-col md:flex-col lg:flex-row  xl:flex-row">
-        <nav class=" w-full h-full bg-[#183B2B] text-white p-8 flex flex-row justify-between sm:flex-row md:flex-col lg:flex-col xl:flex-col lg:w-70 lg:h-160 xl:w-70 xl:h-182 md:w-70 md:fixed xl:fixed lg:fixed" >
-            <div class="w-full flex flex-col space-y-20 sm:flex-col">
+<body class="bg-[#F5F1E8] text-[#203B2B] lg:h-screen lg:overflow-hidden h-full">
+     <div class="flex flex-col h-full lg:flex-row">
+        <nav class="w-full h-full bg-[#183B2B] text-white p-8 flex flex-col text-center justify-between lg:w-70 lg:text-left">
+            <div class="w-full flex flex-col space-y-20 justify-between">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
-                <ul class=" flex flex-col space-y-8 text-lg md:text-lg lg:text-lg xl:text-lg">
+                <ul class=" flex flex-col space-y-15 text-lg md:text-lg lg:text-lg xl:text-lg">
                     <li><a href="index.html" class="hover:text-yellow-100">Tableau de bord</a></li>
                     <li><a href="inventory.html" class="hover:text-yellow-100">Inventaire des plantes</a></li>
                     <li><a href="plant.html" class="text-[#A8C98C]">Nouvelle plante</a></li>
@@ -23,7 +23,7 @@
             </div>
         </nav>
 
-        <main class="flex-1 p-10 sm:w-full md:w-full lg:w-full xl:w-full xl:ms-70 lg:ms-70 md:ms-70 sm:ml-0">
+        <main class="flex-1 h-full p-10 overflow-y-auto">
 
             <header class="mb-10 text-center">
                 <h2 class="text-3xl font-bold">Nouvelle plante</h2>

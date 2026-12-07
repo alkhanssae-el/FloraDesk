@@ -7,12 +7,12 @@
     <title>FloraDesk | Inventaire des plantes</title>
 </head>
 
-<body class="bg-[#F5F1E8] text-[#203B2B]">
-    <div class="flex flex-col w-full min-h-screen sm:flex-col md:flex-col lg:flex-row  xl:flex-row">
-        <nav class=" w-full h-full bg-[#183B2B] text-white p-8 flex flex-row justify-between sm:flex-row md:flex-col lg:flex-col xl:flex-col  lg:w-70 lg:h-160 xl:w-70 xl:h-182  md:w-70 xl:w-70 xl:h-160  md:fixed xl:fixed lg:fixed" >
-            <div class="w-full flex flex-col space-y-20 sm:flex-col">
+<body class="bg-[#F5F1E8] text-[#203B2B] lg:h-screen lg:overflow-hidden">
+    <div class="flex flex-col w-full lg:h-screen lg:flex-row">
+        <nav class="w-full h-full bg-[#183B2B] text-white p-8 flex flex-col text-center justify-between lg:w-70 lg:text-left lg:min-h-screen lg:shrink-0">
+            <div class="w-full flex flex-col space-y-20 justify-between">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
-                <ul class=" flex flex-col space-y-8 text-lg md:text-lg lg:text-lg xl:text-lg">
+                <ul class=" flex flex-col space-y-15 text-lg md:text-lg lg:text-lg xl:text-lg">
                     <li><a href="index.html" class="hover:text-yellow-100">Tableau de bord</a></li>
                     <li><a href="inventory.html" class="text-[#A8C98C]">Inventaire des plantes</a></li>
                     <li><a href="plant.html" class="hover:text-yellow-100">Nouvelle plante</a></li>
@@ -22,24 +22,25 @@
                 <p class="text-xs text-gray-300">© 2026 FloraDesk</p>
             </div>
         </nav>
-        <main class="flex-1 p-10 h-full sm:w-full md:w-full lg:w-full xl:w-full xl:ms-70 lg:ms-70 md:ms-70 sm:ml-0">
 
-            <header class="flex flex-col gap-5 justify-between items-center mb-10 sm:flex-col sm:items-start sm:gap-4 md:flex-col md:items-start md:gap-4 lg:flex-row lg:items-center lg:gap-0 xl:flex-row xl:items-center xl:gap-0">
+        <main class="flex-1 p-10 h-full lg:overflow-y-auto">
+
+            <header class="flex flex-col gap-5 justify-between items-center mb-10 lg:flex-row lg:items-center lg:gap-0 xl:flex-row xl:items-center xl:gap-0">
                 <div>
                     <h2 class="text-3xl font-bold">Inventaire des plantes</h2>
                     <p class="text-gray-600 mt-2">Retrouvez toutes les plantes de votre pépinière</p>
                 </div>
 
-                <a href="plant.html" class="bg-[#183B2B] rounded-lg text-white py-3 px-5 hover:bg-[#31563B]">
+                <a href="plant.html" class="bg-[#183B2B] text-white py-3 px-5 hover:bg-[#31563B]">
                     Ajouter une plante
                 </a>
             </header>
 
-            <section class="bg-white p-4 mb-8 flex flex-col h-full gap-4 lg:flex-row sm:flex-col md:flex-col xl:flex-row sm:gap-4 md:gap-4 lg:gap-4">
+            <section class="bg-white p-4 mb-8 flex flex-col gap-4 lg:flex-row">
 
-                <input type="text" id="searchPlantInput" placeholder="Rechercher par nom commun ou scientifique" class="border border-gray-300 p-3 flex-1">
+                <input type="text" id="searchPlantInput" placeholder="Entrez le nom commun ou scientifique" class="h-9 min-w-[180px] px-2 border border-gray-300 lg:h-9 lg:w-full">
 
-                <select id="categoryFilter" class="border border-gray-300 p-3 w-full hover:cursor-pointer">
+                <select id="categoryFilter" class="border border-gray-300 h-9 lg:min-w-40 lg:w-60 hover:cursor-pointer">
                     <option value="">Toutes les catégories</option>
                     <option value="Aromatique">Plantes aromatiques</option>
                     <option value="Plante d'intérieur">Plantes d'intérieur</option>
@@ -48,17 +49,17 @@
                     <option value="Plante ornementale">Plantes ornementales</option>
                 </select>
 
-                <select id="sortSelect" class="border border-gray-300 p-3 w-full hover:cursor-pointer">
+                <select id="sortSelect" class="border border-gray-300 h-9 lg:min-w-40 lg:w-60 hover:cursor-pointer">
                     <option value="">Trier par</option>
                     <option value="name-asc">Nom: A-Z</option>
                     <option value="name-desc">Nom: Z-A</option>
                     <option value="price-asc">Prix croissant</option>
                     <option value="price-desc">Prix décroissant</option>
-                    <option value="quantity-asc">Quantité: de la plus faible à la plus élevée</option>
-                    <option value="quantity-desc">Quantité: de la plus élevée à la plus faible</option>
+                    <option value="quantity-asc">Quantité croissante</option>
+                    <option value="quantity-desc">Quantité décroissante</option>
                 </select>
 
-                <button id="searchButton" class=" h-9 rounded-lg bg-[#183B2B] text-white px-5 hover:bg-[#31563B] hover:cursor-pointer">Rechercher</button>
+                <button id="searchButton" class="min-w-40 h-9 bg-[#183B2B] text-white hover:bg-[#31563B] hover:cursor-pointer">Rechercher</button>
 
             </section>
 
