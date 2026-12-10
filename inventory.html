@@ -9,7 +9,7 @@
 
 <body class="bg-[#F5F1E8] text-[#203B2B] lg:h-screen lg:overflow-hidden">
     <div class="flex flex-col w-full lg:h-screen lg:flex-row">
-        <nav class="w-full h-full bg-[#183B2B] text-white p-8 flex flex-col text-center justify-between lg:w-70 lg:text-left lg:min-h-screen lg:shrink-0">
+        <nav class="w-full h-full bg-[#183B2B] space-y-20 flex text-white p-8 flex flex-col text-center justify-between lg:w-70 lg:text-left lg:min-h-screen lg:shrink-0">
             <div class="w-full flex flex-col space-y-20 justify-between">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
                 <ul class=" flex flex-col space-y-15 text-lg md:text-lg lg:text-lg xl:text-lg">
@@ -25,7 +25,7 @@
 
         <main class="flex-1 p-10 h-full lg:overflow-y-auto">
 
-            <header class="flex flex-col gap-5 justify-between items-center mb-10 lg:flex-row lg:items-center lg:gap-0 xl:flex-row xl:items-center xl:gap-0">
+            <header class="flex flex-col gap-5 justify-between items-center mb-10 lg:flex-row lg:items-center xl:flex-row xl:items-center">
                 <div>
                     <h2 class="text-3xl font-bold">Inventaire des plantes</h2>
                     <p class="text-gray-600 mt-2">Retrouvez toutes les plantes de votre pépinière</p>
@@ -63,7 +63,7 @@
 
             </section>
 
-            <section id="plantsContainer" class="grid grid-cols-1  gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4"></section>
+            <section id="plantsContainer" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4"></section>
 
             <div id="editModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
                 <div class="bg-white p-8 rounded-lg w-full max-w-lg">

@@ -9,10 +9,10 @@
 
 <body class="bg-[#F5F1E8] text-[#203B2B] lg:h-screen lg:overflow-hidden">
     <div class="flex flex-col lg:flex lg:flex-row">
-        <nav class="w-full h-full bg-[#183B2B] text-white p-8 flex flex-col text-center justify-between lg:w-70 lg:text-left lg:min-h-screen lg:shrink-0">
+        <nav class="w-full h-full bg-[#183B2B] text-white p-8 space-y-20 flex flex-col text-center lg:justify-between lg:w-70 lg:text-left lg:min-h-screen lg:shrink-0">
             <div class="w-full flex flex-col space-y-20 justify-between">
                 <h1 class="text-3xl font-bold text-[#A8C98C]">FloraDesk</h1>
-                <ul class=" flex flex-col space-y-15 text-lg md:text-lg lg:text-lg xl:text-lg">
+                <ul class=" flex flex-col space-y-15 text-lg">
                     <li><a href="index.html" class="text-[#A8C98C]">Tableau de bord</a></li>
                     <li><a href="inventory.html" class="hover:text-yellow-100">Inventaire des plantes</a></li>
                     <li><a href="plant.html" class="hover:text-yellow-100">Nouvelle plante</a></li>
@@ -23,14 +23,14 @@
             </div>
         </nav>
 
-        <main class="w-full h-full p-8 lg:h-screen lg:overflow-y-auto">
+        <main class="w-full h-full p-8 lg:h-screen lg:overflow-auto">
             <header class="mb-10 text-center">
                 <h1 class="text-3xl font-bold">Bienvenue sur FloraDesk !</h1>
                 <p class="mt-2 text-gray-600">Voici un aperçu de votre pépinière :</p>
             </header>
 
             <!-- KPIs -->
-            <section class="gap-6 mb-12 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 xl:grid-cols-3">
+            <section class="gap-6 mb-12 grid grid-cols-1">
                 <div class="bg-white p-6 border-l-4 border-[#78965B]">
                     <p class="text-gray-600">Nombre de références</p>
                     <p id="totalReferences" class="text-3xl font-bold mt-3">0</p>
