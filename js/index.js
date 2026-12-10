@@ -101,6 +101,3 @@ cityInput.addEventListener("keydown", function(event){
     }
 });
 
-// Show results as soon as the page opens
-cityInput.value = "Marrakech";
-getWeather("Marrakech");
